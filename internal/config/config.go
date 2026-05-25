@@ -53,7 +53,7 @@ var defaultYAML = `default_agent: claude
 agents:
   claude:
     command: claude
-    args: []
+    args: ["--print"]
     enabled: true
     mode: one_shot
     prompt_template: "{prompt}"
@@ -61,7 +61,7 @@ agents:
 
   codex:
     command: codex
-    args: []
+    args: ["exec"]
     enabled: true
     mode: one_shot
     prompt_template: "{prompt}"
@@ -69,7 +69,7 @@ agents:
 
   copilot:
     command: gh
-    args: ["copilot", "suggest", "-t", "shell"]
+    args: ["copilot", "--", "--prompt"]
     enabled: true
     mode: one_shot
     prompt_template: "{prompt}"
@@ -77,10 +77,10 @@ agents:
 
   gemini:
     command: gemini
-    args: []
+    args: ["--skip-trust"]
     enabled: true
     mode: one_shot
-    prompt_template: "{prompt}"
+    prompt_template: "--prompt={prompt}"
     timeout_seconds: 180
 
 limits:
