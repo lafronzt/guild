@@ -1,6 +1,7 @@
 package providers
 
 import (
+	"context"
 	"fmt"
 	"os/exec"
 	"strings"
@@ -27,17 +28,17 @@ const (
 
 // RunResult is the normalized output from running a provider.
 type RunResult struct {
-	Agent          string
-	Prompt         string
-	ExitCode       int
-	Stdout         string
-	Stderr         string
-	StdoutSummary  string
-	StderrSummary  string
-	DetectedFail   FailureClass
-	Status         string // "success" | "failure" | "limit_hit"
-	StartedAt      time.Time
-	FinishedAt     time.Time
+	Agent         string
+	Prompt        string
+	ExitCode      int
+	Stdout        string
+	Stderr        string
+	StdoutSummary string
+	StderrSummary string
+	DetectedFail  FailureClass
+	Status        string // "success" | "failure" | "limit_hit"
+	StartedAt     time.Time
+	FinishedAt    time.Time
 }
 
 // Provider is the adapter interface every agent must satisfy.
@@ -45,6 +46,7 @@ type Provider interface {
 	ID() string
 	Name() string
 	BuildCmd(prompt string) *exec.Cmd
+	BuildCmdContext(ctx context.Context, prompt string) *exec.Cmd
 	IsAvailable() bool
 }
 
@@ -64,9 +66,14 @@ func (a *Adapter) Name() string { return strings.Title(a.id) } //nolint:staticch
 
 // BuildCmd constructs the exec.Cmd for the provider using the prompt template.
 func (a *Adapter) BuildCmd(prompt string) *exec.Cmd {
+	return a.BuildCmdContext(context.Background(), prompt)
+}
+
+// BuildCmdContext constructs the exec.Cmd for the provider using the prompt template and context.
+func (a *Adapter) BuildCmdContext(ctx context.Context, prompt string) *exec.Cmd {
 	expanded := strings.ReplaceAll(a.cfg.PromptTemplate, "{prompt}", prompt)
 	args := append(append([]string{}, a.cfg.Args...), expanded)
-	cmd := exec.Command(a.cfg.Command, args...)
+	cmd := exec.CommandContext(ctx, a.cfg.Command, args...)
 	return cmd
 }
 

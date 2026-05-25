@@ -10,9 +10,9 @@ import (
 )
 
 var (
-	flagSession     string
-	flagNext        string
-	flagSwitchTo    string
+	flagSession  string
+	flagNext     string
+	flagSwitchTo string
 )
 
 var continueCmd = &cobra.Command{
@@ -37,7 +37,7 @@ var continueCmd = &cobra.Command{
 		handoff := sessions.GenerateHandoff(sess, gitCtx, cfg.Context.MaxContextChars, flagNext)
 
 		fmt.Printf("Continuing session %s with agent %s\n\n", sess.ID, capitalize(agent))
-		runWithFallback(handoff, agent)
+		runWithFallbackForSession(handoff, agent, sess)
 		return nil
 	},
 }
@@ -68,6 +68,9 @@ func resolveSession(id string) (*sessions.Session, error) {
 		return sessions.Load(id)
 	}
 	cwd, _ := os.Getwd()
+	if gitCtx := git.Collect(0); gitCtx != nil && gitCtx.IsRepo {
+		cwd = gitCtx.RepoRoot
+	}
 	return sessions.LatestForRepo(cwd)
 }
 

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/tylerai/ai-router/internal/git"
@@ -13,14 +14,18 @@ import (
 	"github.com/tylerai/ai-router/internal/sessions"
 )
 
-func runWithFallback(prompt, agentName string) {
+func runWithFallback(prompt, agentName string) *sessions.Session {
+	return runWithFallbackForSession(prompt, agentName, nil)
+}
+
+func runWithFallbackForSession(prompt, agentName string, sess *sessions.Session) *sessions.Session {
 	tried := []string{}
 
 	for {
 		adapter, err := providers.Get(adapters, agentName)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-			return
+			return sess
 		}
 
 		cwd, _ := os.Getwd()
@@ -40,13 +45,15 @@ func runWithFallback(prompt, agentName string) {
 			commit = gitCtx.LatestCommit
 		}
 
-		// Create session on first run
-		var sess *sessions.Session
-		if len(tried) == 0 {
+		if sess == nil {
 			sess, err = sessions.New(prompt, agentName, repoPath, branch, commit)
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "Warning: could not create session: %v\n", err)
 			}
+		}
+		if sess != nil {
+			sess.ActiveAgent = agentName
+			_ = sessions.Save(sess)
 		}
 
 		printHeader(agentName, repoName, sess)
@@ -56,7 +63,7 @@ func runWithFallback(prompt, agentName string) {
 		result, err := runner.Run(adapter, prompt, cfg, runner.RunOpts{DryRun: flagDryRun})
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Run error: %v\n", err)
-			return
+			return sess
 		}
 
 		if sess != nil {
@@ -68,7 +75,7 @@ func runWithFallback(prompt, agentName string) {
 
 		if result.Status == "success" {
 			printSummary(result, gitCtx)
-			return
+			return sess
 		}
 
 		// Failure or limit hit
@@ -76,14 +83,14 @@ func runWithFallback(prompt, agentName string) {
 
 		if !cfg.Limits.AutoSwitch || flagNoAutoSwitch {
 			fmt.Printf("\nAgent %s failed (status: %s).\n", agentName, result.Status)
-			return
+			return sess
 		}
 
 		next := runner.NextFallback(cfg, adapters, tried)
 		if next == "" {
 			fmt.Println("\nAll fallback providers exhausted. Final failure summary:")
 			printFailSummary(tried, result)
-			return
+			return sess
 		}
 
 		fmt.Printf("\n%s hit %s.\nSwitching to %s with generated handoff context...\n\n",
@@ -92,7 +99,7 @@ func runWithFallback(prompt, agentName string) {
 		if !flagAuto && !flagYes {
 			if !confirm(fmt.Sprintf("Switch to %s?", next)) {
 				fmt.Println("Aborted.")
-				return
+				return sess
 			}
 		}
 
@@ -151,5 +158,5 @@ func capitalize(s string) string {
 	if len(s) == 0 {
 		return s
 	}
-	return string(s[0]-32) + s[1:]
+	return strings.ToUpper(s[:1]) + s[1:]
 }

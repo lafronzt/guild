@@ -43,7 +43,7 @@ func Run(adapter *providers.Adapter, prompt string, cfg *config.Config, opts Run
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := adapter.BuildCmd(prompt)
+	cmd := adapter.BuildCmdContext(ctx, prompt)
 	cmd.Stdin = os.Stdin
 
 	var stdoutBuf, stderrBuf bytes.Buffer
@@ -64,17 +64,21 @@ func Run(adapter *providers.Adapter, prompt string, cfg *config.Config, opts Run
 	}
 
 	if runErr != nil {
-		if ee, ok := runErr.(*os.PathError); ok {
-			_ = ee
+		if cmd.ProcessState != nil {
+			result.ExitCode = cmd.ProcessState.ExitCode()
+		} else {
+			result.ExitCode = 127
 		}
-		result.ExitCode = cmd.ProcessState.ExitCode()
+		if result.Stderr == "" {
+			result.Stderr = runErr.Error()
+		}
 	}
 
 	result.DetectedFail = Classify(result.Stdout, result.Stderr, result.ExitCode, cfg.Limits.ClassifyNonzeroAsFailure)
 
-	if result.DetectedFail != providers.FailureNone {
+	if isLimit(result.DetectedFail) {
 		result.Status = "limit_hit"
-	} else if result.ExitCode != 0 {
+	} else if result.DetectedFail != providers.FailureNone || result.ExitCode != 0 {
 		result.Status = "failure"
 	} else {
 		result.Status = "success"
@@ -85,6 +89,15 @@ func Run(adapter *providers.Adapter, prompt string, cfg *config.Config, opts Run
 	result.StderrSummary = summarize(result.Stderr, 500)
 
 	return result, nil
+}
+
+func isLimit(class providers.FailureClass) bool {
+	switch class {
+	case providers.FailureRateLimit, providers.FailureUsageLimit, providers.FailureQuotaExceeded, providers.FailureTooMany:
+		return true
+	default:
+		return false
+	}
 }
 
 func summarize(s string, max int) string {

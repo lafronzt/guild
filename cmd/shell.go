@@ -23,6 +23,9 @@ func runShell() error {
 	cwd, _ := os.Getwd()
 	currentAgent := cfg.DefaultAgent
 	var currentSession *sessions.Session
+	if gitCtx := git.Collect(0); gitCtx != nil && gitCtx.IsRepo {
+		cwd = gitCtx.RepoRoot
+	}
 
 	// Try to resume the latest session for this repo
 	if s, err := sessions.LatestForRepo(cwd); err == nil {
@@ -90,7 +93,10 @@ func runShell() error {
 					continue
 				}
 				flagAuto = true
-				runWithFallback(rest, currentAgent)
+				currentSession = runWithFallbackForSession(rest, currentAgent, currentSession)
+				if currentSession != nil {
+					currentAgent = currentSession.ActiveAgent
+				}
 
 			case "/continue":
 				agent := currentAgent
@@ -107,7 +113,10 @@ func runShell() error {
 				}
 				handoff := sessions.GenerateHandoff(currentSession, gitCtx, cfg.Context.MaxContextChars, "")
 				flagAuto = true
-				runWithFallback(handoff, agent)
+				currentSession = runWithFallbackForSession(handoff, agent, currentSession)
+				if currentSession != nil {
+					currentAgent = currentSession.ActiveAgent
+				}
 
 			case "/status":
 				if currentSession == nil {
@@ -135,7 +144,10 @@ func runShell() error {
 
 		// Plain text → treat as /ask
 		flagAuto = true
-		runWithFallback(line, currentAgent)
+		currentSession = runWithFallbackForSession(line, currentAgent, currentSession)
+		if currentSession != nil {
+			currentAgent = currentSession.ActiveAgent
+		}
 	}
 	return nil
 }
