@@ -1,6 +1,6 @@
-# Build Prompt: AI Router CLI (Improved)
+# Build Prompt: Guild CLI (Improved)
 
-Build a production-ready local CLI named `ai-router` that routes coding tasks across multiple AI coding CLIs through one unified interface.
+Build a production-ready local CLI named `guild` that routes coding tasks across multiple AI coding CLIs through one unified interface.
 
 ## Product Goal
 
@@ -11,7 +11,7 @@ I already have these CLIs installed locally:
 - GitHub Copilot CLI
 - Gemini CLI
 
-`ai-router` should let me:
+`guild` should let me:
 
 - start a task with any one provider,
 - switch providers when limits/failures happen,
@@ -31,10 +31,10 @@ The implementation is complete when all of the following are true:
 
 ## Scope and Constraints
 
-1. `ai-router` is a router/wrapper only.
+1. `guild` is a router/wrapper only.
 2. It must not run destructive git commands (`reset --hard`, force-clean, branch delete, etc.).
 3. It must not log secrets or environment variable values.
-4. Provider command syntax is configurable in `~/.ai-router/config.yaml`.
+4. Provider command syntax is configurable in `~/.guild/config.yaml`.
 5. Assume provider CLIs differ; use adapter abstractions rather than hard-coding fragile behavior.
 
 ## Core Commands
@@ -42,37 +42,37 @@ The implementation is complete when all of the following are true:
 Implement these commands and behavior:
 
 ```bash
-ai-router ask "<prompt>"
+guild ask "<prompt>"
 ```
 
 - one-shot using `default_agent`
 
 ```bash
-ai-router run --agent <name> "<prompt>"
+guild run --agent <name> "<prompt>"
 ```
 
 - one-shot using explicit agent
 
 ```bash
-ai-router continue --agent <name> [--session <id>] [--next "<instruction>"]
+guild continue --agent <name> [--session <id>] [--next "<instruction>"]
 ```
 
 - continue an existing session with generated handoff prompt
 - if `--session` omitted, use most recent session for current repo
 
 ```bash
-ai-router switch --to <name> [--session <id>]
+guild switch --to <name> [--session <id>]
 ```
 
 - switch active agent for session metadata
 
 ```bash
-ai-router status
-ai-router history
-ai-router agents
-ai-router init
-ai-router doctor
-ai-router shell
+guild status
+guild history
+guild agents
+guild init
+guild doctor
+guild shell
 ```
 
 ## Global Flags
@@ -123,7 +123,7 @@ Design this so adding a provider is straightforward and does not affect core rou
 Config path:
 
 ```bash
-~/.ai-router/config.yaml
+~/.guild/config.yaml
 ```
 
 If missing, create with defaults on first run or `init`.
@@ -189,7 +189,7 @@ logging:
 Store sessions in:
 
 ```bash
-~/.ai-router/sessions/
+~/.guild/sessions/
 ```
 
 Use JSON. One file per session.
@@ -321,7 +321,7 @@ If not a git repo, continue gracefully without git context.
 Store logs in:
 
 ```bash
-~/.ai-router/logs/
+~/.guild/logs/
 ```
 
 Log at minimum:
@@ -340,7 +340,7 @@ Redact obvious sensitive content and avoid logging raw secrets.
 Implement:
 
 ```bash
-ai-router shell
+guild shell
 ```
 
 Supported shell commands:
@@ -424,7 +424,7 @@ CLI output should be concise, readable, and consistent.
 Sample run header:
 
 ```text
-AI Router
+Guild
 Agent: Claude
 Repo: my-service
 Session: auth-middleware-20260525
@@ -456,7 +456,7 @@ Suggested next steps:
 
 ## Deliverables
 
-1. Working `ai-router` CLI with listed commands
+1. Working `guild` CLI with listed commands
 2. Config creation/loading
 3. Provider adapter layer
 4. Session persistence

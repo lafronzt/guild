@@ -6,15 +6,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/sessions"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/sessions"
 )
 
 func setupSessionsDir(t *testing.T) {
 	t.Helper()
 	dir := t.TempDir()
 	t.Setenv("HOME", dir)
-	_ = os.MkdirAll(filepath.Join(dir, ".ai-router", "sessions"), 0o755)
+	_ = os.MkdirAll(filepath.Join(dir, ".guild", "sessions"), 0o755)
 }
 
 func TestNewAndLoad(t *testing.T) {

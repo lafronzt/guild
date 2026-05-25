@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/config"
+	"github.com/lafronzt/guild/internal/config"
 )
 
 // FailureClass classifies a run's failure.

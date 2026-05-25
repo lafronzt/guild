@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/utils"
+	"github.com/lafronzt/guild/internal/utils"
 )
 
 var redactPatterns []*regexp.Regexp

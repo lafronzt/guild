@@ -1,4 +1,4 @@
-module github.com/tylerai/ai-router
+module github.com/lafronzt/guild
 
 go 1.26.3
 

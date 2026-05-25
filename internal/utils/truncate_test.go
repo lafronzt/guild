@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/utils"
+	"github.com/lafronzt/guild/internal/utils"
 )
 
 func TestTruncate_NoTruncation(t *testing.T) {

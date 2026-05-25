@@ -5,10 +5,10 @@ import (
 	"os"
 	"os/exec"
 
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/sessions"
+	"github.com/lafronzt/guild/internal/utils"
 	"github.com/spf13/cobra"
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/sessions"
-	"github.com/tylerai/ai-router/internal/utils"
 )
 
 var statusCmd = &cobra.Command{
@@ -114,7 +114,7 @@ var agentsCmd = &cobra.Command{
 
 var initCmd = &cobra.Command{
 	Use:   "init",
-	Short: "Create default config at ~/.ai-router/config.yaml",
+	Short: "Create default config at ~/.guild/config.yaml",
 	RunE: func(cmd *cobra.Command, args []string) error {
 		path, err := config.WriteDefault()
 		if err != nil {
@@ -155,7 +155,7 @@ var doctorCmd = &cobra.Command{
 			return nil
 		}
 
-		fmt.Println("AI Router Doctor")
+		fmt.Println("Guild Doctor")
 		fmt.Println("Config:", utils.ConfigPath())
 		fmt.Println()
 		for _, c := range checks {

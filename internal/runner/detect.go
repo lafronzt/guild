@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/tylerai/ai-router/internal/providers"
+	"github.com/lafronzt/guild/internal/providers"
 )
 
 type failurePattern struct {

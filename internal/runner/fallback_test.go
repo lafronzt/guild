@@ -3,9 +3,9 @@ package runner_test
 import (
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/runner"
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/runner"
 )
 
 func buildAdapters(names ...string) map[string]*providers.Adapter {

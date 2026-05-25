@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/sessions"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/sessions"
 )
 
 func TestGenerateHandoff_ContainsRequiredSections(t *testing.T) {

@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/runner"
-	"github.com/tylerai/ai-router/internal/sessions"
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/runner"
+	"github.com/lafronzt/guild/internal/sessions"
 )
 
 // TestRunLimitFallbackFlow simulates: run → limit detected → fallback selected → session updated.
@@ -16,7 +16,7 @@ func TestRunLimitFallbackFlow(t *testing.T) {
 	// Setup temp home dir for sessions/config
 	dir := t.TempDir()
 	t.Setenv("HOME", dir)
-	_ = os.MkdirAll(filepath.Join(dir, ".ai-router", "sessions"), 0o755)
+	_ = os.MkdirAll(filepath.Join(dir, ".guild", "sessions"), 0o755)
 
 	cfg := &config.Config{
 		DefaultAgent: "claude",

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/tylerai/ai-router/internal/git"
-	"github.com/tylerai/ai-router/internal/utils"
+	"github.com/lafronzt/guild/internal/git"
+	"github.com/lafronzt/guild/internal/utils"
 )
 
 const handoffTemplate = `You are continuing a coding task previously attempted by another AI coding agent.

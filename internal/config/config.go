@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/lafronzt/guild/internal/utils"
 	"github.com/spf13/viper"
-	"github.com/tylerai/ai-router/internal/utils"
 )
 
 // AgentConfig holds per-agent configuration.

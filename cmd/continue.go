@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/lafronzt/guild/internal/git"
+	"github.com/lafronzt/guild/internal/sessions"
 	"github.com/spf13/cobra"
-	"github.com/tylerai/ai-router/internal/git"
-	"github.com/tylerai/ai-router/internal/sessions"
 )
 
 var (

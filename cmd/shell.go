@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
+	"github.com/lafronzt/guild/internal/git"
+	"github.com/lafronzt/guild/internal/sessions"
 	"github.com/spf13/cobra"
-	"github.com/tylerai/ai-router/internal/git"
-	"github.com/tylerai/ai-router/internal/sessions"
 )
 
 var shellCmd = &cobra.Command{
@@ -33,7 +33,7 @@ func runShell() error {
 		currentAgent = s.ActiveAgent
 	}
 
-	fmt.Printf("AI Router Shell (agent: %s)\n", capitalize(currentAgent))
+	fmt.Printf("Guild Shell (agent: %s)\n", capitalize(currentAgent))
 	fmt.Println("Type /help for commands, /exit to quit.")
 	fmt.Println()
 

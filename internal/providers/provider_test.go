@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/providers"
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/providers"
 )
 
 func makeAdapter(cmd string, args []string, tmpl string) *providers.Adapter {

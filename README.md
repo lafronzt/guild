@@ -1,4 +1,4 @@
-# ai-router
+# guild
 
 A local CLI that routes coding tasks across multiple AI coding CLIs through one unified interface.
 
@@ -12,34 +12,34 @@ A local CLI that routes coding tasks across multiple AI coding CLIs through one 
 ## Install
 
 ```bash
-git clone <repo>
-cd ai-router-cli
-go build -o ai-router .
-mv ai-router /usr/local/bin/   # or any directory in your PATH
+git clone https://github.com/lafronzt/guild.git
+cd guild
+go build -o guild .
+mv guild /usr/local/bin/   # or any directory in your PATH
 ```
 
-Run `ai-router init` to create the default config at `~/.ai-router/config.yaml`.
+Run `guild init` to create the default config at `~/.guild/config.yaml`.
 
 ## Quick Start
 
 ```bash
 # One-shot with the default agent
-ai-router ask "Add JWT auth middleware to the Express app"
+guild ask "Add JWT auth middleware to the Express app"
 
 # One-shot with an explicit agent
-ai-router run --agent codex "Refactor the database layer"
+guild run --agent codex "Refactor the database layer"
 
 # Continue the most recent session for this repo
-ai-router continue
+guild continue
 
 # Continue with a different agent and additional instruction
-ai-router continue --agent gemini --next "focus on the edge cases"
+guild continue --agent gemini --next "focus on the edge cases"
 
 # Switch the active agent for a session
-ai-router switch --to gemini
+guild switch --to gemini
 
 # Interactive shell
-ai-router shell
+guild shell
 ```
 
 ## Commands
@@ -72,7 +72,7 @@ ai-router shell
 ## Shell Mode
 
 ```bash
-ai-router shell
+guild shell
 ```
 
 Available shell commands:
@@ -91,7 +91,7 @@ Any plain text input is treated as `/ask <text>`.
 
 ## Configuration
 
-Config file: `~/.ai-router/config.yaml`
+Config file: `~/.guild/config.yaml`
 
 ```yaml
 default_agent: claude
@@ -166,7 +166,7 @@ Then add it to `fallback_order` if you want it used in auto-switch.
 
 ## Sessions
 
-Sessions are stored as JSON files in `~/.ai-router/sessions/`. Each records:
+Sessions are stored as JSON files in `~/.guild/sessions/`. Each records:
 
 - Session ID (date + prompt slug)
 - Repo path, branch, commit
@@ -191,7 +191,7 @@ The router detects and classifies these failure types automatically:
 ## Files
 
 ```
-~/.ai-router/
+~/.guild/
   config.yaml        # Configuration
   sessions/          # JSON session files
   logs/              # Daily log files

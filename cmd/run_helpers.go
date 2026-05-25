@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/git"
-	"github.com/tylerai/ai-router/internal/logger"
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/runner"
-	"github.com/tylerai/ai-router/internal/sessions"
+	"github.com/lafronzt/guild/internal/git"
+	"github.com/lafronzt/guild/internal/logger"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/runner"
+	"github.com/lafronzt/guild/internal/sessions"
 )
 
 func runWithFallback(prompt, agentName string) *sessions.Session {
@@ -114,7 +114,7 @@ func runWithFallbackForSession(prompt, agentName string, sess *sessions.Session)
 }
 
 func printHeader(agent, repo string, sess *sessions.Session) {
-	fmt.Println("AI Router")
+	fmt.Println("Guild")
 	fmt.Printf("Agent:   %s\n", capitalize(agent))
 	if repo != "" {
 		fmt.Printf("Repo:    %s\n", repo)

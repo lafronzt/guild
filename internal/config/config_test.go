@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/config"
+	"github.com/lafronzt/guild/internal/config"
 )
 
 func TestLoadCreatesDefaultWhenMissing(t *testing.T) {
@@ -28,7 +28,7 @@ func TestLoadCreatesDefaultWhenMissing(t *testing.T) {
 	}
 
 	// File should now exist
-	cfgPath := filepath.Join(dir, ".ai-router", "config.yaml")
+	cfgPath := filepath.Join(dir, ".guild", "config.yaml")
 	if _, err := os.Stat(cfgPath); os.IsNotExist(err) {
 		t.Error("config file was not created")
 	}
@@ -39,8 +39,8 @@ func TestLoadExistingConfig(t *testing.T) {
 	t.Setenv("HOME", dir)
 
 	// Write a custom config
-	aiDir := filepath.Join(dir, ".ai-router")
-	_ = os.MkdirAll(aiDir, 0o755)
+	guildDir := filepath.Join(dir, ".guild")
+	_ = os.MkdirAll(guildDir, 0o755)
 	customYAML := `default_agent: codex
 agents:
   codex:
@@ -63,7 +63,7 @@ logging:
   level: debug
   redact_patterns: []
 `
-	_ = os.WriteFile(filepath.Join(aiDir, "config.yaml"), []byte(customYAML), 0o644)
+	_ = os.WriteFile(filepath.Join(guildDir, "config.yaml"), []byte(customYAML), 0o644)
 
 	cfg, err := config.Load()
 	if err != nil {

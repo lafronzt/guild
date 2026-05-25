@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/runner"
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/runner"
 )
 
 func TestRun_CommandNotFound(t *testing.T) {
@@ -14,7 +14,7 @@ func TestRun_CommandNotFound(t *testing.T) {
 		Limits: config.LimitsConfig{ClassifyNonzeroAsFailure: true},
 	}
 	adapter := providers.NewAdapter("missing", config.AgentConfig{
-		Command:        "__ai_router_missing_binary__",
+		Command:        "__guild_missing_binary__",
 		Enabled:        true,
 		PromptTemplate: "{prompt}",
 		TimeoutSeconds: 1,

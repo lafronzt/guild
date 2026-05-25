@@ -4,7 +4,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/tylerai/ai-router/internal/utils"
+	"github.com/lafronzt/guild/internal/utils"
 )
 
 // Context holds git metadata for the current repo.

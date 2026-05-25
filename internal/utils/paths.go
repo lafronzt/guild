@@ -13,24 +13,24 @@ func HomeDir() string {
 	return h
 }
 
-func AIRouterDir() string {
-	return filepath.Join(HomeDir(), ".ai-router")
+func GuildDir() string {
+	return filepath.Join(HomeDir(), ".guild")
 }
 
 func ConfigPath() string {
-	return filepath.Join(AIRouterDir(), "config.yaml")
+	return filepath.Join(GuildDir(), "config.yaml")
 }
 
 func SessionsDir() string {
-	return filepath.Join(AIRouterDir(), "sessions")
+	return filepath.Join(GuildDir(), "sessions")
 }
 
 func LogsDir() string {
-	return filepath.Join(AIRouterDir(), "logs")
+	return filepath.Join(GuildDir(), "logs")
 }
 
 func EnsureDirs() error {
-	for _, d := range []string{AIRouterDir(), SessionsDir(), LogsDir()} {
+	for _, d := range []string{GuildDir(), SessionsDir(), LogsDir()} {
 		if err := os.MkdirAll(d, 0o755); err != nil {
 			return err
 		}

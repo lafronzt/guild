@@ -1,6 +1,6 @@
 package main
 
-import "github.com/tylerai/ai-router/cmd"
+import "github.com/lafronzt/guild/cmd"
 
 func main() {
 	cmd.Execute()

@@ -8,8 +8,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/providers"
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/providers"
 )
 
 // RunOpts controls how a provider is run.

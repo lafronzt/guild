@@ -3,8 +3,8 @@ package runner_test
 import (
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/runner"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/runner"
 )
 
 func TestClassify_RateLimit(t *testing.T) {

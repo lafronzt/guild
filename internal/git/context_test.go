@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tylerai/ai-router/internal/git"
+	"github.com/lafronzt/guild/internal/git"
 )
 
 func TestCollect_NotARepo(t *testing.T) {

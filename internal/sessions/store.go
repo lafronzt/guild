@@ -9,20 +9,20 @@ import (
 	"strings"
 	"time"
 
-	"github.com/tylerai/ai-router/internal/providers"
-	"github.com/tylerai/ai-router/internal/utils"
+	"github.com/lafronzt/guild/internal/providers"
+	"github.com/lafronzt/guild/internal/utils"
 )
 
 // Run records a single provider execution within a session.
 type Run struct {
-	Agent          string               `json:"agent"`
-	Prompt         string               `json:"prompt"`
-	Status         string               `json:"status"`
-	ExitCode       int                  `json:"exit_code"`
-	StdoutSummary  string               `json:"stdout_summary"`
-	StderrSummary  string               `json:"stderr_summary"`
-	DetectedFail   providers.FailureClass `json:"detected_failure,omitempty"`
-	CreatedAt      time.Time            `json:"created_at"`
+	Agent         string                 `json:"agent"`
+	Prompt        string                 `json:"prompt"`
+	Status        string                 `json:"status"`
+	ExitCode      int                    `json:"exit_code"`
+	StdoutSummary string                 `json:"stdout_summary"`
+	StderrSummary string                 `json:"stderr_summary"`
+	DetectedFail  providers.FailureClass `json:"detected_failure,omitempty"`
+	CreatedAt     time.Time              `json:"created_at"`
 }
 
 // Session is the persisted state for one task.

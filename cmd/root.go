@@ -5,30 +5,30 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/lafronzt/guild/internal/config"
+	"github.com/lafronzt/guild/internal/logger"
+	"github.com/lafronzt/guild/internal/providers"
 	"github.com/spf13/cobra"
-	"github.com/tylerai/ai-router/internal/config"
-	"github.com/tylerai/ai-router/internal/logger"
-	"github.com/tylerai/ai-router/internal/providers"
 )
 
 var (
-	flagDryRun         bool
-	flagAuto           bool
-	flagNoAutoSwitch   bool
+	flagDryRun          bool
+	flagAuto            bool
+	flagNoAutoSwitch    bool
 	flagNoGitContext    bool
 	flagMaxContextChars int
-	flagYes            bool
-	flagJSON           bool
-	flagAgent          string
+	flagYes             bool
+	flagJSON            bool
+	flagAgent           string
 
 	cfg      *config.Config
 	adapters map[string]*providers.Adapter
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "ai-router",
+	Use:   "guild",
 	Short: "Route coding tasks across multiple AI CLIs",
-	Long:  "ai-router lets you run prompts through any configured AI coding CLI and seamlessly switch providers when limits or failures occur.",
+	Long:  "guild lets you run prompts through any configured AI coding CLI and seamlessly switch providers when limits or failures occur.",
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		var err error
 		cfg, err = config.Load()
